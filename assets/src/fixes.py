@@ -54,7 +54,7 @@ def storage(c, faces):
             box(0, 0, 62, 30, 7, c['card'], c['accent'], 2) + s.bold.text('write', 14, 31, 20, c['ink'], 'middle'), f'w{side}', at=(22, 92))
         if fixed:
             loop.show('kept', (3.8, loop.seconds))
-            words = group(s.remark('nothing lost', 70, 160, 25, color='ok'), 'kept')
+            words = group(s.remark('all safe', 62, 160, 26, color='ok'), 'kept')
         else:
             loop.show('lost', (4.2, loop.seconds))
             words = group(s.remark('all gone', 62, 160, 26), 'lost')
