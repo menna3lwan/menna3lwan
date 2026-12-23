@@ -13,7 +13,7 @@
 
 I'm **Menna Elwan**, a software engineer with four years of Flutter and Dart: two in training and internships, two in professional work. At **XPER** I built the Offline Mode of an ERP and published two linked apps that share 1,500+ customers: [Xper Stock](https://play.google.com/store/apps/details?id=com.dataheros.jard) on Google Play and [Xper Data](https://apps.apple.com/app/id6754386308) on the App Store.
 
-**Right now** I lead mobile development at **UXPERIA** on contract, build Flutter features for a medical product as an intern at **B Developer**, and keep working on the ERP at **XPER**.
+**Right now** I lead mobile development at **UXPERIA** on contract, build Flutter features for a medical product as an intern at **B&nbsp;Developer**, and keep working on the ERP at **XPER**.
 
 ## Selected work <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-work-dark.svg"><img src="assets/note-work-light.svg" alt=""></picture>
 
