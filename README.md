@@ -1,183 +1,101 @@
-<div align="center">
+<!-- Every image here is drawn by assets/src/build.py -->
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=110&section=header" alt="" />
+<p align="center">
+  <a href="https://menna3lwan.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="520" alt="Menna Elwan, software engineer. I build Flutter apps that keep working when the network doesn't."></picture></a><a href="https://menna3lwan.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/offline-dark.svg"><img src="assets/offline-light.svg" width="296" alt="An invoice app loses its connection, keeps taking invoices in a queue, then syncs them when the network returns."></picture></a>
+</p>
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=26&pause=1200&color=70A5FD&center=true&vCenter=true&width=800&height=60&lines=Software+Developer+%C2%B7+Flutter+Engineer;Clean+Architecture+%26+SOLID+Advocate;Building+Scalable%2C+Testable+Mobile+Systems" alt="Typing SVG" />
+<p align="center">
+  <a href="https://menna3lwan.github.io/portfolio/"><img src="assets/tab-portfolio.svg" alt="My portfolio"></a>
+  <a href="https://menna3lwan.github.io/portfolio/Menna-Elwan-CV.pdf"><img src="assets/tab-cv.svg" alt="Read my CV"></a>
+  <a href="https://www.linkedin.com/in/menna-elwan/"><img src="assets/tab-linkedin.svg" alt="LinkedIn"></a>
+  <a href="mailto:menna3lwan@gmail.com"><img src="assets/tab-email.svg" alt="Email me"></a>
+</p>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/menna-elwan/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/menna3lwan)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:menna3lwan@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-70A5FD?style=for-the-badge&logo=googlechrome&logoColor=white)](https://menna3lwan.github.io/Menna_Elwan.github.io/)
+I'm **Menna Elwan**, a software engineer with four years of Flutter and Dart: two in training and internships, two in professional work. At **XPER** I built the Offline Mode of an ERP and published two linked apps that share 1,500+ customers: [Xper Stock](https://play.google.com/store/apps/details?id=com.dataheros.jard) on Google Play and [Xper Data](https://apps.apple.com/app/id6754386308) on the App Store.
 
-<br>
+**Right now** I lead mobile development at **UXPERIA** on contract, build Flutter features for a medical product as an intern at **B Developer**, and keep working on the ERP at **XPER**.
 
-### ᴀʙᴏᴜᴛ
+## Selected work <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-work-dark.svg"><img src="assets/note-work-light.svg" alt=""></picture>
 
-I'm a **Software Developer** whose primary focus is **Flutter** — building scalable, maintainable mobile applications guided by **Clean Architecture**, **SOLID**, and disciplined testing rather than just shipping features. I'm also a Computer Science & AI student at Benha University,  **Nationwide** in DEPI's Mobile Development track. That foundation shows up in how I work: clear separation of concerns, predictable state management, and production-grade engineering, applied across a two-sided telemedicine platform, a Bloc/Cubit exam client, and open-source contributions to packages other developers depend on.
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.dataheros.jard"><img src="assets/work-xper.webp" width="32%" alt="XPER ERP: an editable sales invoice with operations queued offline"></a>
+  <a href="https://menna3lwan.github.io/portfolio/"><img src="assets/work-hen.webp" width="32%" alt="Hen Lehen: a patient's next appointment and a doctor's booking request"></a>
+  <a href="https://github.com/menna3lwan/Flower-App"><img src="assets/work-flower.webp" width="32%" alt="Flower App: the shop's home screen and a bouquet"></a>
+  <a href="https://github.com/menna3lwan/Tracking_app"><img src="assets/work-tracking.webp" width="32%" alt="Tracking App: an order out for delivery and the driver's route"></a>
+  <a href="https://github.com/menna3lwan/mentor-x-app"><img src="assets/work-mentorx.webp" width="32%" alt="MentorX: a student's courses and attendance code"></a>
+  <a href="https://github.com/menna3lwan/exam_app"><img src="assets/work-exams.webp" width="32%" alt="Online Exams: the subject list and a timed question"></a>
+</p>
 
-<br>
+**XPER ERP** · professional, private code<br>
+Gold ERP for gold and jewelry trading, an Offline Mode that syncs on reconnection, and CRM. I built the editable data grids and integrated Paymob payments end to end.
 
-**Education:** B.Sc. Computer Science & Artificial Intelligence, Benha University (2022 – 2026)
+**Hen Lehen** · freelance<br>
+Telemedicine for women: a patient app for booking and consultations, a doctor app for appointments and schedules. I built both, delivered them to the client, and the platform was later sold as a product on Kafeel.
 
-<br>
+**[Flower App](https://github.com/menna3lwan/Flower-App)** · training at Elevate · *start here if you want to read code*<br>
+The customer's side of a flower delivery service: OTP sign-in, catalogue, cart, Stripe payments and order tracking on a .NET microservices backend. It began as a team project and I now maintain it on my own.
 
-### ᴛᴇᴄʜɴɪᴄᴀʟ ꜱᴋɪʟʟꜱ
+**[Tracking App](https://github.com/menna3lwan/Tracking_app)** · training at Elevate<br>
+The driver's side of the same service: live location, distance and order status. Also a team project that I now maintain on my own.
+
+**[MentorX](https://github.com/menna3lwan/mentor-x-app)** · team project<br>
+Student and parent learning apps in one Melos workspace. My part was the shared localization layer, the notification-service boundary, and the parent app's authentication and financial repositories.
+
+**[Online Exams](https://github.com/menna3lwan/exam_app)** · training at Elevate, solo<br>
+Choose a subject, sit a timed exam, review the answers. Elevate supplied the API and the designs. The app is my work.
+
+## What happens when… <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-cases-dark.svg"><img src="assets/note-cases-light.svg" alt=""></picture>
+
+<details open>
+<summary><b>…the network drops in the middle of an invoice?</b></summary>
+
+The invoice is saved on the device and joins a queue. When the connection returns, the queue replays with retries, and every operation carries a UUID so it is never applied twice. This is the Offline Mode I built at XPER, and [my portfolio](https://menna3lwan.github.io/portfolio/) has a small one you can play with.
+</details>
+
+<details>
+<summary><b>…the access token expires while several requests are in flight?</b></summary>
+
+One refresh runs, the other requests wait for it, then they all replay with the new token. In Flower App that is [`TokenRefreshCoordinator`](https://github.com/menna3lwan/Flower-App/blob/main/lib/core/network/token_refresh_coordinator.dart), and its [tests](https://github.com/menna3lwan/Flower-App/blob/main/test/core/network/token_refresh_coordinator_test.dart) cover the concurrent case.
+</details>
+
+<details>
+<summary><b>…a payment stops halfway?</b></summary>
+
+At XPER I track the state of each Paymob transaction, so the app knows where it stopped and can recover from the error.
+</details>
+
+<details>
+<summary><b>…a doctor signs in before their license is approved?</b></summary>
+
+They stay on the pending screen. In Hen Lehen that rule lives in the router, so no route leads around it.
+</details>
+
+## Open source <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-source-dark.svg"><img src="assets/note-source-light.svg" alt=""></picture>
+
+Three fixes I sent upstream. All three pull requests are still open.
+
+**[flutter_secure_storage #1316](https://github.com/juliansteenbakker/flutter_secure_storage/pull/1316)**<br>
+On Windows, a storage file that failed to read, because it was locked for example, was treated as empty, and the next write erased every other saved value. With the fix, only a missing file counts as empty.
+
+**[pluto_grid #1165](https://github.com/bosskmk/pluto_grid/pull/1165)**<br>
+Changing the text direction or the configuration updated the grid but never told its cells, so they kept the old look until something else redrew them. The fix notifies them, and waits for the end of the frame when the change comes during a build.
+
+**[saber #1912](https://github.com/saber-notes/saber/pull/1912)**<br>
+The gap beside a page kept growing as you zoomed in, up to about ten times. The fix clamps horizontal panning to the page's own width, so the page stays centered.
+
+## Toolbox
 
 <table>
-<tr>
-<td valign="top" width="50%">
-
-**Software Engineering**
-Clean Architecture · SOLID Principles · System Design · MVVM/MVI · Repository Pattern · Dependency Injection (GetIt, Injectable) · Performance Optimization
-
-**Flutter & Mobile**
-Flutter · Android SDK · iOS · Cross-Platform Apps · Dart, Kotlin, Java, Python, C/C++
-
-**State Management**
-Bloc / Cubit · Provider · Riverpod
-
-</td>
-<td valign="top" width="50%">
-
-**Backend & Data**
-REST APIs (Dio, HTTP) · Firebase (Auth, Firestore, FCM) · Supabase
-
-**AI & Modern Development**
-AI-Assisted Development · LLM Integration · Prompt Engineering · AI Tools (ChatGPT, Claude, Cursor)
-
-**Quality & Workflow**
-Unit/Widget Testing · ISTQB Methodologies · Git & GitHub · Agile/SDLC
-
-</td>
-</tr>
+<tr><th align="left">Architecture</th><td>Clean Architecture, MVVM, MVI, repository pattern, dependency injection, OOP and SOLID</td></tr>
+<tr><th align="left">Flutter</th><td>Dart, BLoC / Cubit, Riverpod, Provider, GetX, get_it, injectable, Melos</td></tr>
+<tr><th align="left">Data</th><td>REST with Dio and Retrofit, WebSockets, Firebase, Supabase, SQL Server, PostgreSQL, Paymob, Stripe</td></tr>
+<tr><th align="left">Quality</th><td>Unit and widget tests, bloc_test, mockito, Flutter DevTools, Sentry</td></tr>
+<tr><th align="left">Delivery</th><td>Git, GitHub, Azure, Fastlane, Codemagic, Docker</td></tr>
+<tr><th align="left">Beyond mobile</th><td>Python, FastAPI, LangChain / LangGraph, Java, Kotlin, C++</td></tr>
 </table>
 
-<div align="center">
+B.Sc. in Computer Science and Artificial Intelligence, Benha University, 2026. 7th place nationwide in the Mobile Development track of the Digital Egypt Pioneers Initiative, 2024. ECPC participant, 2023.
 
-<img src="https://skillicons.dev/icons?i=flutter,dart,kotlin,java,firebase,supabase,androidstudio,git,github,postman,figma,vscode&theme=dark&v=2" alt="Tech stack icons" />
+## Have an app that has to work? <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-hello-dark.svg"><img src="assets/note-hello-light.svg" alt=""></picture>
 
-</div>
-
-<br>
-
-### ꜰᴇᴀᴛᴜʀᴇᴅ ᴘʀᴏᴊᴇᴄᴛꜱ
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**Hen Lehen (هُنَّ لَهُنَّ)**
-[Patient App](https://github.com/menna3lwan/patient_app) · [Doctor App](https://github.com/menna3lwan/doctor_app)
-
-*Challenge:* two-sided telemedicine platform for women-only healthcare, keeping patient and doctor clients consistent in real time.
-*Architecture:* Clean Architecture with a shared domain layer, Provider, Supabase sync + Firebase for auth/messaging.
-*Impact:* two production Flutter apps sharing one consistent set of business rules.
-
-`Flutter` `Firebase` `Supabase` `Provider` `Clean Architecture`
-
-</td>
-<td width="50%" valign="top">
-
-**[Exam App — Elevate Online Exams](https://github.com/menna3lwan/exam_app)**
-
-*Challenge:* a timed-exam client where state consistency and error handling directly affect exam validity.
-*Architecture:* feature-first Clean Architecture, Bloc/Cubit for the exam-session state machine, Dio-based REST layer with typed error handling.
-*Impact:* production-ready client used for real online exams end-to-end.
-
-`Flutter` `Bloc/Cubit` `Clean Architecture` `REST API`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[Movies App](https://github.com/menna3lwan/movie_app)**
-
-*Challenge:* keep a growing 4-person codebase maintainable as features shipped in parallel.
-*Architecture:* Clean Architecture, Repository pattern, Injectable-based DI decoupling data sources from presentation.
-*Impact:* new features added without touching existing layers; low collaborative churn.
-
-`Flutter` `Provider` `Injectable` `Clean Architecture`
-
-</td>
-<td width="50%" valign="top">
-
-**[Tasky App](https://github.com/menna3lwan/tasky_app)**
-
-*Challenge:* encourage consistent habit-building through daily task completion.
-*Architecture:* Clean Architecture, Firebase Auth/Firestore for persistence, Cloud Messaging for streak reminders.
-*Impact:* persistent, real-time task state across sessions and devices.
-
-`Flutter` `Firebase` `Clean Architecture`
-
-</td>
-</tr>
-<tr>
-<td width="50%" colspan="2" valign="top">
-
-**[Fashion Store — DEPI Final Project](https://github.com/menna3lwan/Fashion-Store)**
-
-*Challenge:* ship a complete e-commerce flow (auth, catalog, cart) as a team capstone under a fixed program deadline.
-*Architecture:* Flutter + Firebase for auth and data, coordinated through shared Git workflows.
-*Impact:* delivered as final DEPI Flutter-track capstone project.
-
-`Flutter` `Firebase`
-
-</td>
-</tr>
-</table>
-
-<div align="center">
-
-**[Personal Portfolio](https://menna3lwan.github.io/Menna_Elwan.github.io/)** · [source](https://github.com/menna3lwan/Menna_Elwan.github.io)
-
-</div>
-
-<br>
-
-### ᴏᴘᴇɴ ꜱᴏᴜʀᴄᴇ & ᴀᴄʜɪᴇᴠᴇᴍᴇɴᴛꜱ
-
-**Pull Request — [`bosskmk/pluto_grid`](https://github.com/bosskmk/pluto_grid) (745★ Flutter data-grid package)**
-Root-caused a state-notification bug: `setConfiguration()` and `setTextDirection()` updated the grid's internal state but never called `notifyListeners()`, so RTL/LTR and config changes silently failed to rebuild dependent cells. [Fixed it](https://github.com/bosskmk/pluto_grid/pull/1165) with a lifecycle-aware notification strategy — immediate for build-safe calls, deferred via `notifyListenersOnPostFrame()` where notifying mid-build would violate Flutter's build-phase rules — matching the package's existing patterns with zero API changes.
-
-- **Pull Shark** achievement for merged pull requests on other repositories
-- **7th Place Nationwide** — Mobile Development Track, Digital Egypt Pioneers Initiative (2024)
-- **ECPC Participant** — Egyptian Collegiate Programming Contest, 2023
-
-<br>
-
-### ɢɪᴛʜᴜʙ ᴀᴄᴛɪᴠɪᴛʏ
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=menna3lwan&show_icons=true&theme=tokyonight&hide_border=true" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=menna3lwan&show_icons=true&theme=default&hide_border=true" />
-  <img src="https://github-stats-extended.vercel.app/api?username=menna3lwan&show_icons=true&theme=tokyonight&hide_border=true" height="165" alt="GitHub stats" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=menna3lwan&theme=tokyonight&hide_border=true" />
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=menna3lwan&theme=default&hide_border=true" />
-  <img src="https://streak-stats.demolab.com/?user=menna3lwan&theme=tokyonight&hide_border=true" height="165" alt="GitHub streak stats" />
-</picture>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=menna3lwan&layout=compact&theme=tokyonight&hide_border=true" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=menna3lwan&layout=compact&theme=default&hide_border=true" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs?username=menna3lwan&layout=compact&theme=tokyonight&hide_border=true" height="165" alt="Top languages" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=menna3lwan&theme=tokyo-night&hide_border=true&height=165" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=menna3lwan&theme=minimal&hide_border=true&height=165" />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=menna3lwan&theme=tokyo-night&hide_border=true&height=165" alt="Contribution activity graph" />
-</picture>
-
-</div>
-
-<br>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:2C5364,50:203A43,100:0F2027&height=100&section=footer" alt="" />
-
-</div>
+Tell me about it: **[menna3lwan@gmail.com](mailto:menna3lwan@gmail.com)**
