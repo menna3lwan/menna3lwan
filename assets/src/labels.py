@@ -6,11 +6,11 @@ from ink import Loop, box, group, line, svg
 INK, WHITE, ORANGE, YELLOW, PEACH = '#101010', '#ffffff', '#e04010', '#fff1b8', '#ffd9cc'
 
 
-def paper(width, colour):
+def paper(width, color):
     """A strip of paper that lifts a little at the lower edge."""
     return (
         f'<path fill="#000" fill-opacity=".16" d="M6 10h{width - 2}v39q-{width / 2:g} 5 -{width - 2} 1z"/>'
-        f'<rect x="4" y="6" width="{width}" height="40" fill="{colour}"/>'
+        f'<rect x="4" y="6" width="{width}" height="40" fill="{color}"/>'
     )
 
 
@@ -29,12 +29,12 @@ def stuck(loop, width, tilt, delay, body):
     return group(body, 'sway', 'stick')
 
 
-def tab(pen, text, colour, ink, tilt, delay=0.0):
+def tab(pen, text, color, ink, tilt, delay=0.0):
     """A link."""
     size, pad = 27, 20
     inner = round(pen.width(text, size) + 2 * pad)
     width, loop = inner + 8, Loop(9, 8)
-    body = stuck(loop, width, tilt, delay, paper(inner, colour) + pen.text(text, size, width / 2, 34, ink, 'middle'))
+    body = stuck(loop, width, tilt, delay, paper(inner, color) + pen.text(text, size, width / 2, 34, ink, 'middle'))
     return svg(width, 54, text, body, loop.css)
 
 
@@ -50,12 +50,12 @@ ICONS = {
 }
 
 
-def question(pen, text, icon, colour, tilt, delay):
+def question(pen, text, icon, color, tilt, delay):
     """What a reader taps to see the answer."""
     # Together with the arrow GitHub puts before it, this fits a small phone.
     size, inner = 26, round(pen.width(text, 26) + 66)
     width, loop = inner + 8, Loop(11, 8)
-    body = paper(inner, colour) + group(ICONS[icon], at=(14, 10)) + pen.text(text, size, 53, 34, INK)
+    body = paper(inner, color) + group(ICONS[icon], at=(14, 10)) + pen.text(text, size, 53, 34, INK)
     return svg(width, 54, text, stuck(loop, width, tilt, delay, body), loop.css)
 
 

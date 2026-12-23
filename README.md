@@ -1,7 +1,7 @@
 <!-- Every image here is drawn by assets/src/build.py -->
 
 <p align="center">
-  <a href="https://menna3lwan.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="520" alt="Menna Elwan, software engineer. Limited edition. Unlimited updates."></picture></a><a href="https://menna3lwan.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/offline-dark.svg"><img src="assets/offline-light.svg" width="296" alt="An invoice app loses its connection, keeps taking invoices in a queue, then syncs them when the network returns."></picture></a>
+  <a href="https://menna3lwan.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="520" alt="Menna Elwan, software engineer. Limited edition. Unlimited updates."></picture></a><a href="#user-content-offline-mode"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/offline-dark.svg"><img src="assets/offline-light.svg" width="296" alt="An invoice app loses its connection, keeps taking invoices in a queue, then syncs them when the network returns."></picture></a>
 </p>
 
 <p align="center">

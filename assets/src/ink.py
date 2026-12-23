@@ -1,4 +1,4 @@
-"""What every drawing shares: colours, fonts turned into outlines, and motion."""
+"""What every drawing shares: colors, fonts turned into outlines, and motion."""
 
 import sys
 from pathlib import Path
@@ -14,13 +14,13 @@ REPOS = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 FONTS = REPOS / 'portfolio/assets/fonts'
 
 LIGHT = dict(
-    ink='#101010', soft='#6b6059', accent='#c4360b', mark='#f9cfc1', rule='#f3ebe5',
+    ink='#101010', soft='#6b6059', accent='#c4360b', on_accent='#ffffff', mark='#f9cfc1', rule='#f3ebe5',
     margin='#f4b9a4', sheet='#fffdfb', card='#ffffff', line='#d8ccc5', border='#eee6e1',
     phone='#101010', ok='#0a6640', ok_soft='#e6f5ec', warn='#7a5300', warn_soft='#fff0c2',
     tape='#e04010', tape_alpha='.3', logo='#101010',
 )
 DARK = dict(
-    ink='#f6f2ef', soft='#a89d96', accent='#ff7048', mark='#5a2a1b', rule='#1d2026',
+    ink='#f6f2ef', soft='#a89d96', accent='#ff7048', on_accent='#101010', mark='#5a2a1b', rule='#1d2026',
     margin='#6b2a15', sheet='#141210', card='#1f1c1a', line='#4a413d', border='#2e2826',
     phone='#05070a', ok='#6fd3a2', ok_soft='#11301f', warn='#f3c35b', warn_soft='#3a2d10',
     tape='#ff7048', tape_alpha='.42', logo='#eceef0',
@@ -98,7 +98,7 @@ class Loop:
         self.css = ''
 
     def move(self, name, prop, *points, ease='ease-in-out'):
-        """Keyframes from (second, value) pairs. Equal neighbours are a hold."""
+        """Keyframes from (second, value) pairs. Equal neighbors are a hold."""
         points = list(points)
         if points[0][0] > 0:
             points.insert(0, (0, points[0][1]))
@@ -128,11 +128,9 @@ class Loop:
             (t, f'translate({x - rest[0]:g}px,{y - rest[1]:g}px)') for t, x, y in stops
         ), ease=ease)
 
-    def pop(self, name, at, second, until=None):
+    def pop(self, name, at, second):
         """Lands on the paper at `second`, growing from the point `at`."""
-        until = until or self.seconds
-        self.move(name, 'transform', (second, 'scale(0)'), (second + 0.22, 'scale(1.18)'),
-                  (second + 0.36, 'none'), (until, 'none'), (min(until + 0.01, self.seconds), 'none'))
+        self.move(name, 'transform', (second, 'scale(0)'), (second + 0.22, 'scale(1.18)'), (second + 0.36, 'none'))
         self.css += f'.{name}{{transform-origin:{at[0]:g}px {at[1]:g}px}}'
 
 
@@ -161,10 +159,10 @@ def group(body, *classes, at=None):
     return f'<g transform="translate({at[0]:g} {at[1]:g})">{body}</g>' if at else body
 
 
-def line(d, colour, width=2.2, attrs=''):
+def line(d, color, width=2.2, attrs=''):
     """A pen stroke."""
     return (
-        f'<path fill="none" stroke="{colour}" stroke-width="{width:g}" stroke-linecap="round" '
+        f'<path fill="none" stroke="{color}" stroke-width="{width:g}" stroke-linecap="round" '
         f'stroke-linejoin="round"{attrs} d="{d}"/>'
     )
 
@@ -178,7 +176,7 @@ def box(x, y, width, height, radius, fill, stroke=None, weight=1.5, attrs=''):
 
 
 def tick(c, x, y, size=1):
-    """A check mark centred on (x, y)."""
+    """A check mark centered on (x, y)."""
     return line(f'M{x - 5 * size:g} {y + .5 * size:g}l{3.6 * size:g} {4 * size:g}l{7 * size:g} {-8.6 * size:g}', c['ok'], 2.4 * size)
 
 

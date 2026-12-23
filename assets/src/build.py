@@ -20,7 +20,7 @@ from labels import INK, ORANGE, PEACH, WHITE, YELLOW, button, letter, note, ques
 
 
 def seal(x, y, height):
-    """The logo in one colour, pressed into the wax."""
+    """The logo in one color, pressed into the wax."""
     paths = re.findall(r' (d="[^"]+")/>', (SRC / 'logo.svg').read_text())
     return f'<g transform="translate({x} {y}) scale({height / 320:.4f})" fill="{WHITE}">{"".join(f"<path {d}/>" for d in paths)}</g>'
 

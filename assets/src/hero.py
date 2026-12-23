@@ -21,7 +21,7 @@ def logo(c, x, y, height):
 
 
 def stamp(c, sans, text, x, y):
-    """A rubber stamp that lands on the paper, centred on (x, y)."""
+    """A rubber stamp that lands on the paper, centered on (x, y)."""
     w = sans.width(text, 15, 2) + 26
     return (
         f'<g class="stamp" style="transform-origin:{x}px {y}px"><g transform="rotate(-6 {x} {y})">'

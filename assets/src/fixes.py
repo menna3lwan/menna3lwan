@@ -13,7 +13,7 @@ class Pair(Scene):
         c = self.c
         return (
             line('M280 22V174', c['line'], 2, ' stroke-dasharray="2 8"')
-            + self.remark('before', 24, 38, 28, 'start') + self.remark('after', 304, 38, 28, 'start', colour='ok')
+            + self.remark('before', 24, 38, 28, 'start') + self.remark('after', 304, 38, 28, 'start', color='ok')
             + left + group(right, at=(280, 0))
         )
 
@@ -54,12 +54,12 @@ def storage(c, faces):
             box(0, 0, 62, 30, 7, c['card'], c['accent'], 2) + s.bold.text('write', 14, 31, 20, c['ink'], 'middle'), f'w{side}', at=(22, 92))
         if fixed:
             loop.show('kept', (3.8, loop.seconds))
-            words = group(s.remark('nothing lost', 70, 160, 25, colour='ok'), 'kept')
+            words = group(s.remark('nothing lost', 70, 160, 25, color='ok'), 'kept')
         else:
             loop.show('lost', (4.2, loop.seconds))
             words = group(s.remark('all gone', 62, 160, 26), 'lost')
         loop.show(f'q{side}', (1.6, 3.4), rest=0)
-        words += group(s.remark('is it empty?' if not fixed else 'just locked', 68, 78, 23, colour='soft'), f'q{side}')
+        words += group(s.remark('is it empty?' if not fixed else 'just locked', 68, 78, 23, color='soft'), f'q{side}')
         return paper + body + lock + words + write
 
     label = ('Before: a locked storage file looks empty, so one write erases every saved value. '
@@ -94,7 +94,7 @@ def grid(c, faces, arabic):
         )
         cells = group(values(False), 'ltr') + group(values(True), 'rtl') if told else values(False)
         rules = ''.join(f'M{x} {y + row * r}h{width}' for r in (2, 3)) + f'M{x + cell:g} {y + row}v{row * 3}'
-        remark = s.remark('cells included' if told else 'the cells missed it', x + width, 38, 24, 'end', colour='soft')
+        remark = s.remark('cells included' if told else 'the cells missed it', x + width, 38, 24, 'end', color='soft')
         return (
             box(x, y, width, row * 4, 7, c['card'], c['ink'], 2.2)
             + f'<path fill="{c["ink"]}" d="M{x} {y + row}v-24a7 7 0 0 1 7 -7h{width - 14}a7 7 0 0 1 7 7v24z"/>'
@@ -122,7 +122,7 @@ def zoom(c, faces):
         loop.move(f'z{side}', 'transform', (1, 'translate(0,0) scale(1)'), (3, end), (6, end), (6.8, 'translate(0,0) scale(1)'))
         loop.css += f'.z{side}{{transform-origin:137px 56px;transform:{end}}}'
         loop.show(f't{side}', (2.9, 6.1))
-        words = group(s.remark('where did it go?' if not fixed else 'stays centered', x + w, 38, 25, 'end', colour='soft'), f't{side}')
+        words = group(s.remark('where did it go?' if not fixed else 'stays centered', x + w, 38, 25, 'end', color='soft'), f't{side}')
         clip = f'<clipPath id="w{side}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/></clipPath>'
         gap = ''
         if not fixed:

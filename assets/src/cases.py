@@ -6,16 +6,16 @@ WIDTH = 560
 
 
 class Scene:
-    """The fonts, colours and clock that one drawing works with."""
+    """The fonts, colors and clock that one drawing works with."""
 
     def __init__(self, c, faces, seconds):
         self.c, self.loop = c, Loop(seconds)
         self.sans, self.bold, self.pen = faces
 
-    def remark(self, text, x, y, size=30, anchor='middle', tilt=-2, colour='accent'):
+    def remark(self, text, x, y, size=30, anchor='middle', tilt=-2, color='accent'):
         return (
             f'<g transform="rotate({tilt} {x:g} {y:g})">'
-            + self.pen.text(text, size, x, y, self.c[colour], anchor) + '</g>'
+            + self.pen.text(text, size, x, y, self.c[color], anchor) + '</g>'
         )
 
     def card(self, text, waiting='', done='', width=96, dashed=False):
@@ -34,7 +34,7 @@ class Scene:
         return box(0, 0, width, 30, 7, c['card'], c['ink'], 1.7, dash) + self.bold.text(text, 15, 10, 20.5, c['ink']) + marks
 
     def chip(self, text, x, y, ink, soft, size=15):
-        """A state, centred on (x, y)."""
+        """A state, centered on (x, y)."""
         width = self.bold.width(text, size) + 34
         left = x - width / 2
         return (
@@ -142,7 +142,7 @@ def plug(c, faces, step):
     if step == 2:
         remarks += line('M200 164c-22 0 -36 -8 -48 -20m1 12l-2 -13l13 -1', c['accent'], 2.2)
     if step == 3:
-        # The answer to "return" got lost, so it is sent again and recognised.
+        # The answer to "return" got lost, so it is sent again and recognized.
         loop.travel('twin', (SERVER_X, SLOTS[1]), (0, PHONE_X, SLOTS[1]), (3.9, PHONE_X, SLOTS[1]), (4.25, 160, 89),
                     (4.7, 330, 95), (4.8, 322, 95), (4.9, 330, 95), (5, 322, 95), (5.1, 326, 95))
         loop.show('ghost', (3.85, 5.1), fade=.2, rest=0)
@@ -192,8 +192,8 @@ def refresh(c, faces):
         loop.show(f'd{i}', (go + 1.05, loop.seconds), fade=.12)
         cards += group(s.card(name, f'w{i}', f'd{i}'), f'r{i}', at=(api_x, y))
 
-    def key(colour, x, y):
-        return line(f'M{x} {y}h20m-6 0v6m6 -6v5', colour, 2.8) + f'<circle cx="{x - 6}" cy="{y}" r="6" fill="none" stroke="{colour}" stroke-width="2.8"/>'
+    def key(color, x, y):
+        return line(f'M{x} {y}h20m-6 0v6m6 -6v5', color, 2.8) + f'<circle cx="{x - 6}" cy="{y}" r="6" fill="none" stroke="{color}" stroke-width="2.8"/>'
 
     # The one request that asks for a new token, and the key it brings back.
     loop.travel('ask', (wait_x, 180), (2.7, wait_x, 180), (3.7, api_x - 6, 180), (4.3, api_x - 6, 180), (5.3, wait_x, 180))
@@ -254,7 +254,7 @@ def payment(c, faces):
     loop.move('ring', 'stroke-dashoffset', (3.7, 230), (4.4, 0), ease='ease-out')
     loop.show('ringed', (3.7, loop.seconds), fade=.05)
     ring = group(line(f'M306 {y + 22}c-20 -12 -72 -10 -76 8c-3 18 66 22 80 6c6 -10 -10 -18 -30 -19', c['accent'], 2.4,
-                      ' stroke-dasharray="230 230"').replace('<path', '<path class="ring"'), 'ringed')
+                      ' class="ring" stroke-dasharray="230 230"'), 'ringed')
     loop.show('note', (4.3, loop.seconds))
     remark = group(s.remark('it stopped here, so it resumes here', 270, 178, 28), 'note')
     loop.show('cast', (.05, loop.seconds - .35), fade=.3)
@@ -271,9 +271,9 @@ def guard(c, faces):
     s = Scene(c, faces, 12)
     loop, height = s.loop, 224
 
-    def door(x, y, name, open_colour):
+    def door(x, y, name, open_color):
         return (
-            box(x, y, 60, 78, 6, c['card'], c['ink'], 2.4) + box(x + 8, y + 8, 44, 70, 3, open_colour, c['ink'], 1.6)
+            box(x, y, 60, 78, 6, c['card'], c['ink'], 2.4) + box(x + 8, y + 8, 44, 70, 3, open_color, c['ink'], 1.6)
             + f'<circle cx="{x + 44}" cy="{y + 46}" r="3" fill="{c["ink"]}"/>'
             + s.bold.text(name, 15, x + 72, y + 46, c['ink'])
         )
@@ -285,7 +285,7 @@ def guard(c, faces):
     post = (
         line('M236 60v124', c['ink'], 5)
         + f'<path fill="{c["accent"]}" stroke="{c["ink"]}" stroke-width="2" stroke-linejoin="round" d="M196 66h72l14 16l-14 16h-72z"/>'
-        + s.bold.text('router', 16, 234, 87.5, c['card'] if c['ink'] == '#101010' else '#101010', 'middle')
+        + s.bold.text('router', 16, 234, 87.5, c['on_accent'], 'middle')
     )
     paths = line('M286 76C330 62 350 54 392 54M286 90C330 120 350 156 392 160', c['line'], 2.4, ' stroke-dasharray="2 8"')
 
