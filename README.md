@@ -138,7 +138,7 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 </details>
 
 <details name="cases">
-<summary><b>Optimistic locking</b> · two people edit one record</summary>
+<summary><b>Optimistic locking</b> · two edits collide</summary>
 
 <a id="same-record"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Let the last save win. The first person's work disappears and nobody is told.
 
@@ -150,7 +150,7 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 </details>
 
 <details name="cases">
-<summary><b>Race conditions</b> · an old answer arrives last</summary>
+<summary><b>Race conditions</b> · the old answer wins</summary>
 
 <a id="late-answer"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Show whatever arrives. Search for a rose, then for a tulip, and a slow network can leave you looking at roses.
 
@@ -162,7 +162,7 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 </details>
 
 <details name="cases">
-<summary><b>Graceful degradation</b> · a service goes down</summary>
+<summary><b>Graceful degradation</b> · a service dies</summary>
 
 <a id="outage"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Retry right away. When every phone does that at once, the service can't get back up.
 
@@ -174,7 +174,7 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 </details>
 
 <details name="cases">
-<summary><b>Incident response</b> · a release breaks on a Friday</summary>
+<summary><b>Incident response</b> · a bad Friday</summary>
 
 <a id="bad-release"></a>Errors jump right after a release, and it's Friday afternoon. What comes first?
 
@@ -198,7 +198,7 @@ It's the natural move, and everyone using the app waits while you look. Try the 
 </details>
 
 <details name="cases">
-<summary><b>Expand and contract</b> · the database has to change</summary>
+<summary><b>Expand and contract</b> · a schema change</summary>
 
 <a id="migration"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Rename the column in one step. During a release the old and the new code run side by side, so one of them breaks.
 
@@ -210,7 +210,7 @@ It's the natural move, and everyone using the app waits while you look. Try the 
 </details>
 
 <details name="cases">
-<summary><b>Keyset pagination</b> · the list hits a million rows</summary>
+<summary><b>Keyset pagination</b> · a million rows</summary>
 
 <a id="million-rows"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Page numbers. To reach page 5,000 the database walks past every row before it, and rows repeat when new ones arrive.
 
@@ -234,7 +234,7 @@ It's the natural move, and everyone using the app waits while you look. Try the 
 </details>
 
 <details name="cases">
-<summary><b>Root cause analysis</b> · nobody can repeat the bug</summary>
+<summary><b>Root cause analysis</b> · the bug hides</summary>
 
 <a id="hidden-bug"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Add a null check where it crashed and close the ticket. The wrong value still comes from somewhere.
 
@@ -258,7 +258,7 @@ It's the natural move, and everyone using the app waits while you look. Try the 
 </details>
 
 <details name="cases">
-<summary><b>Cutting scope</b> · the deadline won't move</summary>
+<summary><b>Cutting scope</b> · the deadline stays</summary>
 
 <a id="deadline"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Squeeze everything in and skip the tests. That work comes back the week after launch, and it costs more.
 
