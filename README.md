@@ -166,7 +166,7 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 
 <a id="outage"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Retry right away. When every phone does that at once, the service can't get back up.
 
-<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Retry with patience. Each wait is longer than the last and slightly random, and after a few failures the app stops asking for a while. The screen keeps the data it has and says how old it is, like [the driver's location in Flower App](https://github.com/menna3lwan/Flower-App/blob/954e87ccc474391df95cd061baf9697e27486ace/lib/features/order/presentation/order_tracking/view/widgets/staleness_badge.dart#L70-L79).
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Retry with patience. Each wait is longer than the last and slightly random, and after a few failures the app stops asking for a while. The screen keeps the data it has and says how old it is, like [the driver's location in Flower App](https://github.com/menna3lwan/Flower-App/blob/954e87ccc474391df95cd061baf9697e27486ace/lib/features/order/presentation/order_tracking/view/widgets/staleness_badge.dart#L54-L64).
 
 <picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Someone will act on an old number, so paying, and anything else that can't be undone, waits for a fresh one.
 
