@@ -29,19 +29,29 @@ I'm **Menna Elwan**, a software engineer with four years of Flutter and Dart: tw
 <details name="work" open>
 <summary><b>XPER ERP</b> · professional, private code</summary>
 
-<a id="xper"></a>XPER ERP covers Gold ERP for gold and jewelry trading, an [Offline Mode](#user-content-offline-mode) that syncs on reconnection, and CRM. I built the editable data grids and integrated [Paymob payments](#user-content-payments) end to end.
+<a id="xper"></a>XPER ERP covers Gold ERP for gold and jewelry trading, an [Offline Mode](#user-content-offline-mode) that syncs on reconnection, and CRM. I built the editable data grids and integrated Paymob payments end to end, tracking the state of each transaction so the app knows where an interrupted one stopped.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-payment-dark.svg"><img src="assets/case-payment-light.svg" width="560" alt="A payment is cut off after pending. The app reads that state, resumes from it and reaches paid."></picture>
 </details>
 
 <details name="work">
 <summary><b>Hen Lehen</b> · freelance</summary>
 
 <a id="hen-lehen"></a>Hen Lehen is telemedicine for women: a patient app for booking and consultations, a doctor app for appointments and schedules. I built both, delivered them to the client, and the platform was later sold as a product on Kafeel. [See it in my portfolio](https://menna3lwan.github.io/portfolio/)
+
+A doctor stays on the pending screen until the license is approved. That rule lives in the router, so no route leads around it.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-license-dark.svg"><img src="assets/case-license-light.svg" width="560" alt="The router sends a doctor to the pending screen twice. Once her license is approved, the same route lets her in."></picture>
 </details>
 
 <details name="work">
 <summary><b>Flower App</b> · training at Elevate · <i>start here if you want to read code</i></summary>
 
 <a id="flower"></a>Flower App is the customer's side of a flower delivery service: OTP sign-in, catalogue, cart, Stripe payments and order tracking on a .NET microservices backend. It began as a team project and I now maintain it on my own. [Read the code](https://github.com/menna3lwan/Flower-App)
+
+When the login token expires, one refresh runs while the other requests wait, then they all replay with the new token: [`TokenRefreshCoordinator`](https://github.com/menna3lwan/Flower-App/blob/main/lib/core/network/token_refresh_coordinator.dart) and its [tests](https://github.com/menna3lwan/Flower-App/blob/main/test/core/network/token_refresh_coordinator_test.dart).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-token-dark.svg"><img src="assets/case-token-light.svg" width="560" alt="Three requests are refused, one refreshes the token while the others wait, then all three are sent again and succeed."></picture>
 </details>
 
 <details name="work">
@@ -64,10 +74,33 @@ I'm **Menna Elwan**, a software engineer with four years of Flutter and Dart: tw
 
 ## What happens when… <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-cases-dark.svg"><img src="assets/note-cases-light.svg" alt="Tap a question"></picture>
 
-<details name="cases" open>
-<summary><picture><img src="assets/ask-network.svg" align="middle" alt="the network drops?"></picture></summary>
+Twelve things every product runs into sooner or later. Tap one for the tempting fix, the one I'd pick, and what it costs.
 
-<a id="offline-mode"></a>The invoice is saved on the device and joins a queue. When the connection returns, the queue replays with retries, and every operation carries a UUID so it is never applied twice. This is the Offline Mode I built at XPER. Try to break this one:
+<p align="center">
+  <a href="#user-content-offline-mode"><img src="assets/ask-network.svg" alt="the network drops?"></a>
+  <a href="#user-content-payments"><img src="assets/ask-reply.svg" alt="the reply never arrives?"></a>
+  <a href="#user-content-same-record"><img src="assets/ask-edit.svg" alt="two people edit one record?"></a>
+  <a href="#user-content-late-answer"><img src="assets/ask-late.svg" alt="an old answer arrives last?"></a>
+  <a href="#user-content-outage"><img src="assets/ask-outage.svg" alt="a service goes down?"></a>
+  <a href="#user-content-bad-release"><img src="assets/ask-friday.svg" alt="a release breaks on a Friday?"></a>
+  <a href="#user-content-migration"><img src="assets/ask-column.svg" alt="the database has to change?"></a>
+  <a href="#user-content-million-rows"><img src="assets/ask-rows.svg" alt="the list hits a million rows?"></a>
+  <a href="#user-content-slow-app"><img src="assets/ask-slow.svg" alt="the app gets slow?"></a>
+  <a href="#user-content-hidden-bug"><img src="assets/ask-hunt.svg" alt="nobody can repeat the bug?"></a>
+  <a href="#user-content-leaked-key"><img src="assets/ask-secret.svg" alt="a secret leaks?"></a>
+  <a href="#user-content-deadline"><img src="assets/ask-scope.svg" alt="the deadline won't move?"></a>
+</p>
+
+<details name="cases" open>
+<summary><b>Offline first</b> · the network drops</summary>
+
+<a id="offline-mode"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Show an error. It's honest, and the shop stops selling.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> The invoice is saved on the device and joins a queue. When the connection returns, the queue replays with retries, and every operation carries a UUID so it is never applied twice. This is the Offline Mode I built at XPER.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Two phones that are offline can sell the same last item, so the business has to say who wins before the code can.
+
+Try to break this one:
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/plug-1-dark.svg"><img src="assets/plug-1-light.svg" width="560" alt="Plugged in: invoices, returns and payments go straight to the server."></picture>
 
@@ -93,27 +126,147 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 </details>
 
 <details name="cases">
-<summary><picture><img src="assets/ask-token.svg" align="middle" alt="the login token expires?"></picture></summary>
+<summary><b>Idempotency</b> · the reply never arrives</summary>
 
-<a id="token-refresh"></a>One refresh runs, the other requests wait for it, then they all replay with the new token. In Flower App that is [`TokenRefreshCoordinator`](https://github.com/menna3lwan/Flower-App/blob/main/lib/core/network/token_refresh_coordinator.dart), and its [tests](https://github.com/menna3lwan/Flower-App/blob/main/test/core/network/token_refresh_coordinator_test.dart) cover the concurrent case.
+<a id="payments"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Send it again. If only the reply got lost, the customer pays twice.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-token-dark.svg"><img src="assets/case-token-light.svg" width="560" alt="Three requests are refused, one refreshes the token while the others wait, then all three are sent again and succeed."></picture>
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> One key per payment, sent with every attempt. A server that has already seen the key returns the first result instead of charging again. [This test in Flower App](https://github.com/menna3lwan/Flower-App/blob/954e87ccc474391df95cd061baf9697e27486ace/test/features/cart/presentation/view_model/checkout_view_model_test.dart#L357) checks that a retried order keeps its key.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> The server has to remember its keys, and someone has to decide for how long.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-reply-dark.svg"><img src="assets/case-reply-light.svg" width="560" alt="A payment reaches the server but the reply is lost. The app asks again with the same key and is charged once."></picture>
 </details>
 
 <details name="cases">
-<summary><picture><img src="assets/ask-payment.svg" align="middle" alt="a payment is cut off?"></picture></summary>
+<summary><b>Optimistic locking</b> · two people edit one record</summary>
 
-<a id="payments"></a>At XPER I track the state of each Paymob transaction, so the app knows where it stopped and can recover from the error.
+<a id="same-record"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Let the last save win. The first person's work disappears and nobody is told.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-payment-dark.svg"><img src="assets/case-payment-light.svg" width="560" alt="A payment is cut off after pending. The app reads that state, resumes from it and reaches paid."></picture>
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Every save says which version it started from. If that version is old, the server refuses and shows what changed in the meantime.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Now and then a person has to merge two edits. A lock would avoid that, until its owner goes to lunch.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-edit-dark.svg"><img src="assets/case-edit-light.svg" width="560" alt="Mona saves an invoice first. Omar is refused because his copy is old, so he looks at the new version and saves again. Both changes stay."></picture>
 </details>
 
 <details name="cases">
-<summary><picture><img src="assets/ask-license.svg" align="middle" alt="a doctor isn't approved?"></picture></summary>
+<summary><b>Race conditions</b> · an old answer arrives last</summary>
 
-<a id="license"></a>They stay on the pending screen until their license is approved. In Hen Lehen that rule lives in the router, so no route leads around it.
+<a id="late-answer"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Show whatever arrives. Search for a rose, then for a tulip, and a slow network can leave you looking at roses.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-license-dark.svg"><img src="assets/case-license-light.svg" width="560" alt="The router sends a doctor to the pending screen twice. Once her license is approved, the same route lets her in."></picture>
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Every request takes a number, and only the newest one may touch the screen. Flower App's cart works this way, and [its tests](https://github.com/menna3lwan/Flower-App/blob/954e87ccc474391df95cd061baf9697e27486ace/test/features/cart/presentation/view_model/cart_view_model_test.dart#L515) deliver the old answers late on purpose.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> The old request still spends battery and data, so cancel it as well wherever you can.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-late-dark.svg"><img src="assets/case-late-light.svg" width="560" alt="The answer about tulips arrives first and is shown. The older answer about roses arrives late and is turned away."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Graceful degradation</b> · a service goes down</summary>
+
+<a id="outage"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Retry right away. When every phone does that at once, the service can't get back up.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Retry with patience. Each wait is longer than the last and slightly random, and after a few failures the app stops asking for a while. The screen keeps the data it has and says how old it is, like [the driver's location in Flower App](https://github.com/menna3lwan/Flower-App/blob/954e87ccc474391df95cd061baf9697e27486ace/lib/features/order/presentation/order_tracking/view/widgets/staleness_badge.dart#L70-L79).
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Someone will act on an old number, so paying, and anything else that can't be undone, waits for a fresh one.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-outage-dark.svg"><img src="assets/case-outage-light.svg" width="560" alt="The app tries again after one, two and four seconds. Its screen keeps the last prices and says how old they are until a try succeeds."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Incident response</b> · a release breaks on a Friday</summary>
+
+<a id="bad-release"></a>Errors jump right after a release, and it's Friday afternoon. What comes first?
+
+<details name="friday">
+<summary><picture><img src="assets/do-search.svg" align="middle" alt="Find the bug"></picture></summary>
+
+It's the natural move, and everyone using the app waits while you look. Try the other one.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-friday-bug-dark.svg"><img src="assets/case-friday-bug-light.svg" width="560" alt="Errors stay high the whole time somebody looks for the bug."></picture>
+</details>
+
+<details name="friday">
+<summary><picture><img src="assets/do-switch.svg" align="middle" alt="Switch it off"></picture></summary>
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> This one. An installed app can't be rolled back, but a feature can be switched off. Stop the damage, then look for the cause with a clear head. The fix ships with the test that would have caught it.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> The switch has to be there before Friday. Risky features ship behind one and open to a few people first, and someone has to clean up the old switches.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-friday-switch-dark.svg"><img src="assets/case-friday-switch-light.svg" width="560" alt="The new feature is switched off, errors fall at once, and the search for the cause starts calmly."></picture>
+</details>
+</details>
+
+<details name="cases">
+<summary><b>Expand and contract</b> · the database has to change</summary>
+
+<a id="migration"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Rename the column in one step. During a release the old and the new code run side by side, so one of them breaks.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Five small steps: add the new column, write to both, copy the old rows, read from the new one, drop the old one. Every step but the last can be undone.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Days instead of a minute, and for a while the same fact lives in two places.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-column-dark.svg"><img src="assets/case-column-light.svg" width="560" alt="A column called name becomes full_name in five steps, and the app never stops reading."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Keyset pagination</b> · the list hits a million rows</summary>
+
+<a id="million-rows"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Page numbers. To reach page 5,000 the database walks past every row before it, and rows repeat when new ones arrive.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> The server sends the rows after the last one it gave, sorted by something the database has an index for, and the screen builds only the rows in view.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Nobody can jump straight to page 5,000. People who ask for that usually want a search box.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-rows-dark.svg"><img src="assets/case-rows-light.svg" width="560" alt="A list of a million rows is scrolled. Only the four rows on the screen are built, and the app asks for the rows after the last one it has."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Profiling</b> · the app gets slow</summary>
+
+<a id="slow-app"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Fix the part everybody suspects. It's rarely the one.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Measure first, in a profile build, on a cheap phone, with real data. At 60 frames a second a frame has 16 milliseconds. Find what spends them, fix that one thing and measure again.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Half a day passes before anything looks faster. And the new number needs a test, or it creeps back.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-slow-dark.svg"><img src="assets/case-slow-light.svg" width="560" alt="Everybody suspects the build step, but parsing JSON takes most of the frame. Once it moves to the background, the frame fits in 16 milliseconds."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Root cause analysis</b> · nobody can repeat the bug</summary>
+
+<a id="hidden-bug"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Add a null check where it crashed and close the ticket. The wrong value still comes from somewhere.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Collect first: who has it, which version, what changed, what the log says just before. Then a test that fails every time, on a clock it controls ([like these](https://github.com/menna3lwan/Flower-App/blob/954e87ccc474391df95cd061baf9697e27486ace/test/features/order/presentation/order_tracking/view/widgets/staleness_badge_test.dart)), and only then the fix.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> It's slower than a guess, and the logs have to be there before the bug is.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-hunt-dark.svg"><img src="assets/case-hunt-light.svg" width="560" alt="Three clues lead to a test with its own clock. It fails every time before the fix and passes after it."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Key rotation</b> · a secret leaks</summary>
+
+<a id="leaked-key"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Delete the commit. Bots read public commits within minutes, so someone may already have a copy.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Replace the key first. Then read the logs to see if the old one was used, and clean the history last. A key inside an app was never a secret, so the new one stays on the server.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Whatever still uses the old key stops at once, so practice the swap before you need it.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-secret-dark.svg"><img src="assets/case-secret-light.svg" width="560" alt="A bot copies a key from a commit. Deleting the commit changes nothing. Changing the lock makes the copy useless."></picture>
+</details>
+
+<details name="cases">
+<summary><b>Cutting scope</b> · the deadline won't move</summary>
+
+<a id="deadline"></a><picture><img src="assets/is-tempting.svg" align="absmiddle" alt="Tempting:"></picture> Squeeze everything in and skip the tests. That work comes back the week after launch, and it costs more.
+
+<picture><img src="assets/is-pick.svg" align="absmiddle" alt="My pick:"></picture> Slices that are each useful alone, the most valuable one finished first, and a written agreement on what waits.
+
+<picture><img src="assets/is-price.svg" align="absmiddle" alt="The price:"></picture> Someone hears no before the launch instead of after it.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-scope-dark.svg"><img src="assets/case-scope-light.svg" width="560" alt="Five pieces of work do not fit before the launch. Three are finished in time and two wait for the next release."></picture>
 </details>
 
 ## Open source <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-source-dark.svg"><img src="assets/note-source-light.svg" alt="Before and after"></picture>
