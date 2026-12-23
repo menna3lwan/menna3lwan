@@ -175,6 +175,22 @@ def box(x, y, width, height, radius, fill, stroke=None, weight=1.5, attrs=''):
     )
 
 
+def dot(x, y, radius, fill, edge=None, weight=2):
+    stroke = f' stroke="{edge}" stroke-width="{weight:g}"' if edge else ''
+    return f'<circle cx="{x:g}" cy="{y:g}" r="{radius:g}" fill="{fill}"{stroke}/>'
+
+
+def shape(d, fill, edge, weight=2):
+    """A filled outline."""
+    return f'<path fill="{fill}" stroke="{edge}" stroke-width="{weight:g}" stroke-linejoin="round" stroke-linecap="round" d="{d}"/>'
+
+
+def cross(c, x, y, size=1):
+    """An X centered on (x, y)."""
+    r = 5 * size
+    return line(f'M{x - r:g} {y - r:g}l{2 * r:g} {2 * r:g}M{x + r:g} {y - r:g}l{-2 * r:g} {2 * r:g}', c['accent'], 2.6 * size)
+
+
 def tick(c, x, y, size=1):
     """A check mark centered on (x, y)."""
     return line(f'M{x - 5 * size:g} {y + .5 * size:g}l{3.6 * size:g} {4 * size:g}l{7 * size:g} {-8.6 * size:g}', c['ok'], 2.4 * size)
