@@ -1,11 +1,14 @@
-<details name="cases"><summary><img src="assets/tab-cv.svg" alt="a"></summary>one</details>
-<details name="cases"><summary><img src="assets/tab-cv.svg" alt="b"></summary>
+# Probe
 
-<a id="deep"></a>two <a href="#deep">x</a>
+<a href="#user-content-w-two">A prefixed</a> · <a href="#w-two">B plain</a> · <a href="#w-three">C id on details</a>
 
-<details><summary>nested</summary>three</details>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<details name="work" open><summary>one</summary><a id="w-one"></a>text one</details>
+<details name="work"><summary>two</summary>
+
+<a id="w-two"></a>text two
 </details>
-<table align="center"><tr><td valign="top" width="33%"><details><summary>q</summary>a</details></td></tr></table>
-<img src="assets/tab-cv.svg" loading="lazy" decoding="async" align="right" hspace="8" title="t" class="z" id="zz">
-<kbd><a href="#x">k</a></kbd>
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/tab-cv.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tab-email.svg"><img src="assets/tab-linkedin.svg" alt=""></picture>
+<details name="work" id="w-three"><summary>three</summary>text three</details>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
