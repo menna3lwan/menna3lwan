@@ -101,7 +101,7 @@ Nothing lost, nothing counted twice. [My portfolio](https://menna3lwan.github.io
 </details>
 
 <details name="cases">
-<summary><picture><img src="assets/ask-payment.svg" align="middle" alt="a payment stops halfway?"></picture></summary>
+<summary><picture><img src="assets/ask-payment.svg" align="middle" alt="a payment is cut off?"></picture></summary>
 
 <a id="payments"></a>At XPER I track the state of each Paymob transaction, so the app knows where it stopped and can recover from the error.
 

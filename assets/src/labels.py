@@ -52,16 +52,16 @@ ICONS = {
 
 def question(pen, text, icon, color, tilt, delay):
     """What a reader taps to see the answer."""
-    # Together with the arrow GitHub puts before it, this fits a small phone.
-    size, inner = 26, round(pen.width(text, 26) + 66)
+    # A 360 px phone leaves 263 px beside the arrow GitHub draws before a paper.
+    size, inner = 23, round(pen.width(text, 23) + 56)
     width, loop = inner + 8, Loop(11, 8)
-    body = paper(inner, color) + group(ICONS[icon], at=(14, 10)) + pen.text(text, size, 53, 34, INK)
+    body = paper(inner, color) + group(ICONS[icon], at=(11, 10)) + pen.text(text, size, 49, 33, INK)
     return svg(width, 54, text, stuck(loop, width, tilt, delay, body), loop.css)
 
 
 def button(pen, text, tilt=-1):
     """The next step of the demo, with a finger that keeps pressing it."""
-    size, inner = 27, round(pen.width(text, 27) + 68)
+    size, inner = 25, round(pen.width(text, 25) + 60)
     width, loop = inner + 8, Loop(2.4)
     finger = (
         f'<path fill="{WHITE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round" '
@@ -72,7 +72,7 @@ def button(pen, text, tilt=-1):
     loop.css += '.press{transform-origin:12px 4px}'
     body = (
         f'<g transform="rotate({tilt} {width / 2:g} 26)">' + paper(inner, ORANGE)
-        + pen.text(text, size, 20, 34, WHITE) + group(group(finger, 'press'), at=(inner - 36, 16)) + '</g>'
+        + pen.text(text, size, 18, 33, WHITE) + group(group(finger, 'press'), at=(inner - 33, 16)) + '</g>'
     )
     return svg(width, 56, text, body, loop.css)
 

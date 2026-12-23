@@ -56,7 +56,7 @@ def main():
 
     write('ask-network.svg', question(pen, 'the network drops?', 'plug', YELLOW, -.6, .2))
     write('ask-token.svg', question(pen, 'the login token expires?', 'key', PEACH, .5, .5))
-    write('ask-payment.svg', question(pen, 'a payment stops halfway?', 'card', YELLOW, -.4, .8))
+    write('ask-payment.svg', question(pen, 'a payment is cut off?', 'card', YELLOW, -.4, .8))
     write('ask-license.svg', question(pen, "a doctor isn't approved?", 'badge', PEACH, .6, 1.1))
 
     write('do-pull.svg', button(pen, 'pull the plug'))
