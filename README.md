@@ -29,37 +29,37 @@ I'm **Menna Elwan**, a software engineer with four years of Flutter and Dart: tw
 <details name="work" open>
 <summary><b>XPER ERP</b> · professional, private code</summary>
 
-<a id="xper"></a>Gold ERP for gold and jewelry trading, an [Offline Mode](#user-content-offline-mode) that syncs on reconnection, and CRM. I built the editable data grids and integrated [Paymob payments](#user-content-payments) end to end.
+<a id="xper"></a>XPER ERP covers Gold ERP for gold and jewelry trading, an [Offline Mode](#user-content-offline-mode) that syncs on reconnection, and CRM. I built the editable data grids and integrated [Paymob payments](#user-content-payments) end to end.
 </details>
 
 <details name="work">
 <summary><b>Hen Lehen</b> · freelance</summary>
 
-<a id="hen-lehen"></a>Telemedicine for women: a patient app for booking and consultations, a doctor app for appointments and schedules. I built both, delivered them to the client, and the platform was later sold as a product on Kafeel. [See it in my portfolio](https://menna3lwan.github.io/portfolio/)
+<a id="hen-lehen"></a>Hen Lehen is telemedicine for women: a patient app for booking and consultations, a doctor app for appointments and schedules. I built both, delivered them to the client, and the platform was later sold as a product on Kafeel. [See it in my portfolio](https://menna3lwan.github.io/portfolio/)
 </details>
 
 <details name="work">
 <summary><b>Flower App</b> · training at Elevate · <i>start here if you want to read code</i></summary>
 
-<a id="flower"></a>The customer's side of a flower delivery service: OTP sign-in, catalogue, cart, Stripe payments and order tracking on a .NET microservices backend. It began as a team project and I now maintain it on my own. [Read the code](https://github.com/menna3lwan/Flower-App)
+<a id="flower"></a>Flower App is the customer's side of a flower delivery service: OTP sign-in, catalogue, cart, Stripe payments and order tracking on a .NET microservices backend. It began as a team project and I now maintain it on my own. [Read the code](https://github.com/menna3lwan/Flower-App)
 </details>
 
 <details name="work">
 <summary><b>Tracking App</b> · training at Elevate</summary>
 
-<a id="tracking"></a>The driver's side of the same service: live location, distance and order status. Also a team project that I now maintain on my own. [Read the code](https://github.com/menna3lwan/Tracking_app)
+<a id="tracking"></a>Tracking App is the driver's side of the same flower delivery service: live location, distance and order status. It is also a team project that I now maintain on my own. [Read the code](https://github.com/menna3lwan/Tracking_app)
 </details>
 
 <details name="work">
 <summary><b>MentorX</b> · team project</summary>
 
-<a id="mentorx"></a>Student and parent learning apps in one Melos workspace. My part was the shared localization layer, the notification-service boundary, and the parent app's authentication and financial repositories. [Read the code](https://github.com/menna3lwan/mentor-x-app)
+<a id="mentorx"></a>MentorX is a pair of learning apps, for students and for parents, in one Melos workspace. My part was the shared localization layer, the notification-service boundary, and the parent app's authentication and financial repositories. [Read the code](https://github.com/menna3lwan/mentor-x-app)
 </details>
 
 <details name="work">
 <summary><b>Online Exams</b> · training at Elevate, solo</summary>
 
-<a id="exams"></a>Choose a subject, sit a timed exam, review the answers. Elevate supplied the API and the designs. The app is my work. [Read the code](https://github.com/menna3lwan/exam_app)
+<a id="exams"></a>In Online Exams you choose a subject, sit a timed exam and review the answers. Elevate supplied the API and the designs. The app is my work. [Read the code](https://github.com/menna3lwan/exam_app)
 </details>
 
 ## What happens when… <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-cases-dark.svg"><img src="assets/note-cases-light.svg" alt="Tap a question"></picture>
