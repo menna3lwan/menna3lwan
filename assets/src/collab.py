@@ -3,7 +3,7 @@
 import re
 
 from cases import Scene
-from ink import SRC, Loop, box, dot, group, line, shape, svg, tick
+from ink import LIGHT, SRC, Loop, box, cross, dot, group, line, shape, svg, tick
 from labels import INK, ORANGE, PEACH, WHITE, YELLOW, stuck
 
 BLUE = '#096dca'  # the color of JOBY
@@ -111,6 +111,7 @@ DESKS = (
     'The design job gets the stamp and goes live. The pile is empty and the coffee is hot. All real. See you tomorrow at 9.',
 )
 PILE, PAPER = (178, 160), (236, 172)  # the middle of the pile, and the size of a paper
+LAST = (246, 38)  # where the job before this one shows up again
 SITE, ROW = (324, 40), 44
 BIN = (12, 200)
 
@@ -160,85 +161,88 @@ def website(s, titles):
     )
 
 
+def last_one(s, i, mark, *classes):
+    """The job before this one comes up from behind the pile and gets a mark."""
+    loop = s.loop
+    loop.move('rise', 'transform', (.4, 'translateY(52px)'), (.8, 'none'), ease='ease-out')
+    loop.move('press', 'transform', (1, 'scale(2.1)'), (1.25, 'scale(1)'), ease='ease-in')
+    loop.show('marked', (1.02, loop.seconds), fade=.18)
+    paper = (
+        '<path fill="#000" fill-opacity=".14" d="M-60 -24h127l1 56h-129z"/>'
+        f'<path fill="{(YELLOW, PEACH)[i % 2]}" d="M-65 -29h130v57h-130z"/>' + s.bold.text(JOBS[i][0], 14, 0, -3, INK, 'middle')
+    )
+    return group(group(paper + group(mark, 'press', 'marked', at=(40, 20)), 'rise'), *classes)
+
+
 def publish(s, i, row):
-    """The stamp lands on a job, and the job flies to its row on the website."""
+    """The last job is real, so it flies to its row on the website."""
     loop, (x, y) = s.loop, place(row)
-    dx, dy = x + 99 - PILE[0], y + 18 - PILE[1]
-    loop.move('press', 'transform', (.6, 'scale(2.1)'), (.88, 'scale(1)'), ease='ease-in')
-    loop.show('inked', (.62, loop.seconds), fade=.2)
-    loop.move('fly', 'transform', (1.55, 'translate(0,0) rotate(0deg) scale(1,1)'),
-              (1.87, f'translate({dx * .45:g}px,{dy * .45 - 34:g}px) rotate(5deg) scale(.8,.8)'),
-              (2.18, f'translate({dx:g}px,{dy:g}px) rotate(0deg) scale(.6,.14)'))
-    loop.show('held', (0, 2.06), fade=.12, rest=0)
-    loop.show('live', (2.15, loop.seconds), fade=.1)
-    loop.move('lands', 'transform', (2.15, 'scale(.9)'), (2.35, 'scale(1.05)'), (2.5, 'none'))
+    dx, dy = x + 99 - LAST[0], y + 18 - LAST[1]
+    loop.move('fly', 'transform', (1.9, 'translate(0,0) rotate(0deg) scale(1,1)'),
+              (2.2, f'translate({dx * .5:g}px,-4px) rotate(7deg) scale(1,1)'),
+              (2.55, f'translate({dx:g}px,{dy:g}px) rotate(0deg) scale(1.1,.5)'))
+    loop.show('up', (.4, 2.42), fade=.12, rest=0)
+    loop.show('live', (2.5, loop.seconds - .35), fade=.1)
+    loop.move('lands', 'transform', (2.5, 'scale(.9)'), (2.7, 'scale(1.05)'), (2.85, 'none'))
     loop.css += '.lands{transform-origin:99px 18px}'
     stamp = (
-        '<g transform="rotate(-9)">' + box(-47, -20, 94, 40, 8, WHITE, ORANGE, 3, ' fill-opacity=".85"')
-        + box(-40.5, -13.5, 81, 27, 4, 'none', ORANGE, 1.2) + s.bold.text('REAL', 21, 1, 7.4, '#c4360b', 'middle', track=2) + '</g>'
+        '<g transform="rotate(-9)">' + box(-30, -13, 60, 26, 5, WHITE, ORANGE, 2.2, ' fill-opacity=".85"')
+        + box(-25.5, -8.5, 51, 17, 2.5, 'none', ORANGE, 1) + s.bold.text('REAL', 13, .7, 4.7, '#c4360b', 'middle', track=1.4) + '</g>'
     )
-    return (
-        group(entry(s, JOBS[i][0]), 'lands', 'live', at=(x, y))
-        + group(job(s, i) + group(stamp, 'press', 'inked', at=(82, 74)), 'fly', 'held', at=PILE)
-    )
+    return group(entry(s, JOBS[i][0]), 'lands', 'live', at=(x, y)) + group(last_one(s, i, stamp, 'fly', 'up'), at=LAST)
 
 
 def throw(s, i):
-    """A job is crumpled up and thrown in the bin."""
-    loop, dx, dy = s.loop, BIN[0] + 22 - PILE[0], BIN[1] + 22 - PILE[1]
-    loop.move('crush', 'transform', (.8, 'none'), (1.08, 'rotate(24deg) scale(.26)'), ease='ease-in')
-    loop.show('held', (0, .98), fade=.1, rest=0)
-    loop.move('toss', 'transform', (1, 'translate(0,0) rotate(0deg) scale(1)'),
-              (1.36, f'translate({dx * .55:g}px,-46px) rotate(-150deg) scale(.75)'),
-              (1.66, f'translate({dx:g}px,{dy:g}px) rotate(-290deg) scale(.5)'), ease='linear')
-    loop.show('ball', (1, 1.6), fade=.08, rest=0)
+    """The last job is not real, so it is crumpled up and thrown in the bin."""
+    loop, dx, dy = s.loop, BIN[0] + 22 - LAST[0], BIN[1] + 20 - LAST[1]
+    loop.move('crush', 'transform', (1.8, 'none'), (2.05, 'rotate(20deg) scale(.34)'), ease='ease-in')
+    loop.show('up', (.4, 1.97), fade=.1, rest=0)
+    loop.move('toss', 'transform', (2, 'translate(0,0) rotate(0deg)'), (2.25, f'translate({dx * .5:g}px,-16px) rotate(-130deg)'),
+              (2.5, f'translate({dx * .97:g}px,{dy * .2:g}px) rotate(-240deg)'), (2.75, f'translate({dx:g}px,{dy:g}px) rotate(-320deg)'), ease='linear')
+    loop.show('ball', (2, 2.7), fade=.07, rest=0)
     opened = 'translate(-5px,-7px) rotate(-26deg)'
-    loop.move('lid', 'transform', (1.05, 'none'), (1.3, opened), (1.72, opened), (1.95, 'none'))
+    loop.move('lid', 'transform', (2.25, 'none'), (2.45, opened), (2.8, opened), (3, 'none'))
     loop.css += '.lid{transform-box:fill-box;transform-origin:center}'
     ball = (
-        shape('M-27 -7L-16 -24L4 -29L22 -19L29 0L21 20L2 28L-18 22z', (YELLOW, PEACH)[i % 2], INK, 2)
-        + line('M-16 -24L-4 -7L22 -19M-4 -7L-18 22M-4 -7L9 9L29 0M9 9L2 28', INK, 1.5)
+        shape('M-14 -4L-8 -12L2 -15L12 -10L15 0L11 10L1 14L-9 11z', (YELLOW, PEACH)[i % 2], INK, 1.8)
+        + line('M-8 -12L-2 -4L12 -10M-2 -4L-9 11M-2 -4L5 5L15 0M5 5L1 14', INK, 1.2)
     )
-    return group(group(job(s, i), 'crush', 'held') + group(ball, 'toss', 'ball'), at=PILE)
+    return group(last_one(s, i, cross(LIGHT, 8, -6, 1.7), 'crush', 'up') + group(ball, 'toss', 'ball'), at=LAST)
 
 
 def desk(c, faces, step):
-    """My desk after `step` decisions: the last one, and then the next job."""
-    s = Scene(c, faces, 12)
-    loop, things = s.loop, doodles(c)
-    live = ['Accountant'] + [title for title, *_, real in JOBS[:step] if real]
-    last, next_at = '', 2.7 if step else 1
-    if step:
-        if JOBS[step - 1][3]:
-            last = publish(s, step - 1, len(live) - 1)
-            live.pop()
-        else:
-            last = throw(s, step - 1)
+    """My desk after `step` decisions: what happened to the last job, and the next one.
 
-    loop.show('dealt', (next_at, loop.seconds), fade=.2)
+    A drawing starts to move when the page loads, long before somebody gets to
+    it, so the next job is always there to read.
+    """
+    s = Scene(c, faces, 7)
+    loop, things = s.loop, doodles(c)
+    live, last = ['Accountant'] + [title for title, *_, real in JOBS[:max(0, step - 1)] if real], ''
+    if step:
+        last = publish(s, step - 1, len(live)) if JOBS[step - 1][3] else throw(s, step - 1)
+
     if step < len(JOBS):
-        loop.move('deal', 'transform', (next_at, 'translateY(-46px)'), (next_at + .34, 'none'), ease='ease-out')
-        then = group(job(s, step), 'deal', 'dealt', at=PILE)
+        pile = ''.join(sheet(*paper) for under, *paper in ((2, '#ffe6a0', 4), (1, '#ffc9b8', -4.5)) if len(JOBS) - step > under)
+        then = group(pile + job(s, step), at=PILE)
     else:
         _, _, cup, steam, _ = things['cup']
-        loop.move('steam', 'transform', *((next_at + i * .7, ('none', 'translateY(-3px)')[i % 2]) for i in range(13)))
+        loop.move('steam', 'transform', *((i * .7, ('none', 'translateY(-3px)')[i % 2]) for i in range(11)))
         then = group(
             f'<g transform="translate(-44 -82) scale(1.9)">{cup}{group(steam, "steam")}</g>'
             + s.remark('All real.', 0, 30, 28, color='ok') + s.remark('See you tomorrow at 9.', 0, 60, 28, color='ok'),
-            'dealt', at=(PILE[0] + 12, PILE[1]))
+            at=(PILE[0] + 12, PILE[1] + 8))
 
     _, _, _, alarm, (rest, there, back, end) = things['alarm']
     if not step:
-        loop.move('ring', 'transform', (.2, rest), *((.3 + i / 10, (there, back)[i % 2]) for i in range(10)), (1.35, end))
+        loop.move('ring', 'transform', (1, rest), *((1.1 + i / 10, (there, back)[i % 2]) for i in range(10)), (2.2, end))
         loop.css += '.ring{transform-box:fill-box;transform-origin:center}'
         alarm = group(alarm, 'ring')
     _, _, can, lid, _ = things['bin']
-    pile = ''.join(sheet(*paper) for under, *paper in ((2, '#ffe6a0', 4), (1, '#ffc9b8', -4.5)) if len(JOBS) - step > under)
-
-    loop.show('cast', (.05, loop.seconds - .35), fade=.3)
+    # The last job comes from behind the pile, and flies over the website or falls in the bin.
     return s.done(268, DESKS[step], (
-        group(alarm, at=(14, 12)) + s.pen.text('9:00', 31, 68, 43, c['accent']) + website(s, live) + group(pile, at=PILE)
-        + group(then + last, 'cast') + group(can + group(lid, 'lid'), at=BIN)
+        group(alarm, at=(14, 12)) + s.pen.text('9:00', 31, 68, 43, c['accent']) + website(s, live) + last + then
+        + group(can + group(lid, 'lid'), at=BIN)
     ))
 
 
