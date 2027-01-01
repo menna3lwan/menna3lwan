@@ -72,6 +72,97 @@ When the login token expires, one refresh runs while the other requests wait, th
 <a id="exams"></a>In Online Exams you choose a subject, sit a timed exam and review the answers. Elevate supplied the API and the designs. The app is my work. [Read the code](https://github.com/menna3lwan/exam_app)
 </details>
 
+## Collab <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-collab-dark.svg"><img src="assets/note-collab-light.svg" alt="Two names on this one"></picture>
+
+[JOBY](https://joby-web.joby-webmenna-jobyworkersdev.workers.dev/) is a place for jobs I checked myself, made with [Ismail Magdy](https://www.linkedin.com/in/ismailmagdy021/). Most jobs now go through someone you know, and that is unfair to a lot of people. I have those connections, so I put the jobs I can reach on one website that anyone can search. No account needed.
+
+<p align="center">
+  <a href="https://joby-web.joby-webmenna-jobyworkersdev.workers.dev/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-joby.webp"><img src="assets/work-joby-moving.webp" width="408" alt="The JOBY website in a browser and on a phone, in English and in Arabic: a search field and job categories"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/collab-team-dark.svg"><img src="assets/collab-team-light.svg" width="408" alt="Who did what. Menna: the website, the dashboard, the API with its database, and the daily automation. Ismail: JOBY, the mobile app. The idea for this collab started there."></picture>
+</p>
+
+<p align="center">
+  <a href="https://joby-web.joby-webmenna-jobyworkersdev.workers.dev/"><img src="assets/tab-joby.svg" alt="Open JOBY"></a>
+  <a href="https://github.com/Ismail-Magdy/joby/tree/feat/deployment"><img src="assets/tab-joby-code.svg" alt="Read the code"></a>
+  <a href="https://www.linkedin.com/posts/menna-elwan_flutter-nextjs-cloudflare-share-7539824357527814144-zQpj/"><img src="assets/tab-joby-story.svg" alt="The story on LinkedIn"></a>
+</p>
+
+<details name="collab" open>
+<summary><b>Nothing goes live on its own</b> · <i>your turn: is this job real?</i></summary>
+
+Every morning at 9 I get new jobs, and the last word is mine. Take my seat.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-1-dark.svg"><img src="assets/desk-1-light.svg" width="560" alt="My desk at 9 in the morning. The first job on the pile: Flutter Developer, Cairo, on site. The company confirmed it."></picture>
+
+<details name="job-1">
+<summary><picture><img src="assets/do-throw.svg" align="middle" alt="Throw away"></picture></summary>
+
+Wait, that one is real.
+</details>
+
+<details name="job-1">
+<summary><picture><img src="assets/do-publish.svg" align="middle" alt="Publish"></picture></summary>
+
+It's live! Next one:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-2-dark.svg"><img src="assets/desk-2-light.svg" width="560" alt="The Flutter job gets a stamp that says REAL and flies to JOBY. Next on the pile: Work from home!!! Huge salary, no skills, pay a small fee first."></picture>
+
+<details name="job-2">
+<summary><picture><img src="assets/do-publish.svg" align="middle" alt="Publish"></picture></summary>
+
+No way. Real jobs don't ask you to pay.
+</details>
+
+<details name="job-2">
+<summary><picture><img src="assets/do-throw.svg" align="middle" alt="Throw away"></picture></summary>
+
+Right. Real jobs don't ask you to pay. Next one:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-3-dark.svg"><img src="assets/desk-3-light.svg" width="560" alt="That one is crumpled up and thrown in the bin. Next on the pile: Data Analyst, remote, closed yesterday."></picture>
+
+<details name="job-3">
+<summary><picture><img src="assets/do-publish.svg" align="middle" alt="Publish"></picture></summary>
+
+Too late, it closed yesterday.
+</details>
+
+<details name="job-3">
+<summary><picture><img src="assets/do-throw.svg" align="middle" alt="Throw away"></picture></summary>
+
+Good eye. It closed yesterday. Last one:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-4-dark.svg"><img src="assets/desk-4-light.svg" width="560" alt="It goes in the bin too. Next on the pile: UI Designer, Alexandria, hybrid. The Apply link works."></picture>
+
+<details name="job-4">
+<summary><picture><img src="assets/do-throw.svg" align="middle" alt="Throw away"></picture></summary>
+
+Wait, that one is real.
+</details>
+
+<details name="job-4">
+<summary><picture><img src="assets/do-publish.svg" align="middle" alt="Publish"></picture></summary>
+
+It's live, and that was the last one.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-5-dark.svg"><img src="assets/desk-5-light.svg" width="560" alt="The design job gets the stamp and goes live. The pile is empty and the coffee is hot. All real. See you tomorrow at 9."></picture>
+</details>
+</details>
+</details>
+</details>
+</details>
+
+<details name="collab">
+<summary><b>Four parts working together</b> · for the curious ones</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/collab-parts-dark.svg"><img src="assets/collab-parts-light.svg" width="560" alt="The automation sends a job to the API and the database, only as a draft. It waits there until I say yes on the dashboard. Then it is live on the website."></picture>
+
+<table>
+<tr><th align="left">Website</th><td><b>Next.js</b>, so search engines can read it and a shared link shows the job itself. In Arabic and English.</td></tr>
+<tr><th align="left">Dashboard</th><td><b>Flutter Web.</b> How many people saw each job and how many pressed Apply. Feedback lands here, and every change is logged.</td></tr>
+<tr><th align="left">API and database</th><td><b>Cloudflare Workers and D1.</b> The only door to the data. The rules live here, so nothing gets around them.</td></tr>
+<tr><th align="left">Automation</th><td><b>Gemini and Claude.</b> Collects jobs every day, skips the ones already there, and leaves the rest to me as drafts.</td></tr>
+</table>
+</details>
+
 ## What happens when… <picture><source media="(prefers-color-scheme: dark)" srcset="assets/note-cases-dark.svg"><img src="assets/note-cases-light.svg" alt="Tap a question"></picture>
 
 Twelve things every product runs into sooner or later. Tap one for the tempting fix, the one I'd pick, and what it costs.

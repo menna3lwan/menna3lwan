@@ -46,8 +46,9 @@ class Print:
 
     EDGE, FOOT = 18 * K, 74 * K
 
-    def __init__(self, caption, tilt):
+    def __init__(self, caption, tilt, stamped=None):
         self.tilt = tilt
+        self.stamp = stamped and stamp(stamped)
         w, h = WINDOW[0] * K, WINDOW[1] * K
         self.paper = Image.new('RGBA', (w + 2 * self.EDGE, h + self.EDGE + self.FOOT), '#ffffff')
         draw = ImageDraw.Draw(self.paper)
@@ -76,12 +77,30 @@ class Print:
         canvas.paste(window, (self.spot[0] + self.EDGE, self.spot[1] + self.EDGE))
         canvas = canvas.rotate(self.tilt, Image.BICUBIC)
         canvas.alpha_composite(self.tape, ((canvas.width - self.tape.width) // 2, 6 * K))
+        if self.stamp:
+            canvas.alpha_composite(self.stamp, (4 * K, canvas.height - self.stamp.height - 62 * K))
         return canvas.resize(SIZE, Image.LANCZOS)
 
 
-def develop(name, caption, tilt, scenes):
+def stamp(words):
+    """Words from a rubber stamp, in a double frame."""
+    font, track = face('atkinson.ttf', 21 * K, 700), 3 * K
+    width = round(sum(font.getlength(letter) + track for letter in words)) + 42 * K
+    image = Image.new('RGBA', (width, 52 * K))
+    draw = ImageDraw.Draw(image)
+    for inset, radius, weight, fill in ((0, 10, 3.6, (255, 255, 255, 217)), (7.5, 5, 1.5, None)):
+        draw.rounded_rectangle((inset * K, inset * K, image.width - 1 - inset * K, image.height - 1 - inset * K), radius * K,
+                               fill=fill, outline='#e04010', width=round(weight * K))
+    x = 22.5 * K
+    for letter in words:
+        draw.text((x, image.height / 2 + K), letter, '#c4360b', font, anchor='lm')
+        x += font.getlength(letter) + track
+    return image.rotate(5.7, Image.BICUBIC, expand=True)
+
+
+def develop(name, caption, tilt, scenes, stamped=None):
     """Saves the first scene as the still, and all of them as the moving photo."""
-    paper = Print(caption, tilt)
+    paper = Print(caption, tilt, stamped)
     frames = [paper.frame(app) for app, _ in scenes]
     still, moving = OUT / f'work-{name}.webp', OUT / f'work-{name}-moving.webp'
     frames[0].save(still, quality=88, method=6)
@@ -320,7 +339,52 @@ def mentorx():
     ]
 
 
+def joby():
+    """The website on a computer and on a phone, in English and in Arabic."""
+    def shot(device, language, width):
+        image = preview(f'joby-{device}-{language}.webp')
+        return image.resize((width * K, round(width * K * image.height / image.width)), Image.LANCZOS)
+
+    def place(layer, screen, at, tilt, edge, radius, color, bar=0):
+        """A screen in its frame, with a shadow."""
+        body = Image.new('RGBA', (screen.width + 2 * edge * K, screen.height + (bar + 2 * edge) * K))
+        ImageDraw.Draw(body).rounded_rectangle((0, 0, body.width - 1, body.height - 1), radius * K, fill=color)
+        inside = Image.new('RGBA', (screen.width, screen.height + bar * K), '#f5f5f5')
+        inside.paste(screen, (0, bar * K))
+        for i, light in enumerate(('#ef6b5e', '#f2bd4b', '#5cc269') if bar else ()):
+            x, y, r = (13 + i * 11) * K, bar * K / 2, 3.2 * K
+            ImageDraw.Draw(inside).ellipse((x - r, y - r, x + r, y + r), fill=light)
+        body.paste(inside, (edge * K, edge * K), rounded(inside.size, (radius - edge) * K))
+        body = body.rotate(tilt, Image.BICUBIC, expand=True)
+        shade = Image.new('RGBA', (body.width + 48 * K, body.height + 48 * K))
+        shade.paste((60, 20, 5, 61), (24 * K, 24 * K), body)
+        x, y = at[0] * K, at[1] * K
+        shade = shade.filter(ImageFilter.GaussianBlur(10 * K))
+        for image, left, top in ((shade, x - 24 * K, y - 15 * K), (body, x, y)):
+            layer.alpha_composite(image.crop((max(0, -left), max(0, -top), image.width, image.height)), (max(0, left), max(0, top)))
+
+    def scene(computer, phone):
+        layer = blank()
+        place(layer, computer, (12, 40), 2, 2, 9, '#17243a', bar=17)
+        place(layer, phone, (303, 112), -4, 4, 14, '#151515')
+        return layer
+
+    def push(old, new, t):
+        view = old.copy()
+        view.paste(old, (round(-.3 * t * old.width), 0))
+        view.paste(new, (round((1 - t) * old.width), 0))
+        return view
+
+    english, arabic = ([shot('web', language, 396), shot('phone', language, 132)] for language in ('en', 'ar'))
+    scenes = []
+    for now, later, hold in ((english, arabic, 2600), (arabic, english, 2200)):
+        scenes.append((scene(*now), hold))
+        scenes += [(scene(*(push(a, b, t) for a, b in zip(now, later))), 45) for t in steps(6)]
+    return scenes
+
+
 def main():
+    develop('joby', 'JOBY', 1.6, joby(), 'COLLAB NO. 1')
     develop('xper', 'XPER ERP', 2, xper())
     develop('hen', 'Hen Lehen', -1.6, hen())
     develop('flower', 'Flower App', 1.4, flower())
