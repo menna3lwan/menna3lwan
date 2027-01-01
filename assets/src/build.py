@@ -12,6 +12,7 @@ because GitHub serves SVGs without web fonts.
 import re
 
 import answers
+import collab
 import photos
 from cases import guard, payment, plug, refresh
 from fixes import grid, storage, zoom
@@ -52,12 +53,17 @@ def main():
         write(f'offline-{name}.svg', offline(c, sans, bold))
         for section, remark in (
             ('work', 'tap a photo'),
+            ('collab', 'two names on this one'),
             ('cases', 'tap a question'),
             ('source', 'before and after'),
         ):
             write(f'note-{section}-{name}.svg', note(c, pen, remark))
         for step in range(4):
             write(f'plug-{step + 1}-{name}.svg', plug(c, faces, step))
+        write(f'collab-team-{name}.svg', collab.team(c, faces))
+        write(f'collab-parts-{name}.svg', collab.parts(c, faces))
+        for step in range(len(collab.DESKS)):
+            write(f'desk-{step + 1}-{name}.svg', collab.desk(c, faces, step))
         write(f'case-token-{name}.svg', refresh(c, faces))
         write(f'case-payment-{name}.svg', payment(c, faces))
         write(f'case-license-{name}.svg', guard(c, faces))
@@ -76,6 +82,10 @@ def main():
     write('tab-linkedin.svg', tab(pen, 'LinkedIn', PEACH, INK, -.8, 2.5))
     write('tab-email.svg', tab(pen, 'email me', PEACH, INK, 1.2, 2.65))
 
+    write('tab-joby.svg', tab(pen, 'open JOBY', ORANGE, WHITE, -1.2, .4))
+    write('tab-joby-code.svg', tab(pen, 'read the code', YELLOW, INK, 1, .55))
+    write('tab-joby-story.svg', tab(pen, 'the story on LinkedIn', PEACH, INK, -.8, .7))
+
     for i, (name, words, doodle, color, tilt) in enumerate(QUESTIONS):
         # Neighbors move in turn, and the second row fills the gaps of the first.
         write(f'ask-{name}.svg', sticky(pen, words, doodle, color, tilt, i % 6 * 2 + i // 6))
@@ -86,6 +96,8 @@ def main():
     write('do-pull.svg', button(pen, 'pull the plug'))
     write('do-sell.svg', button(pen, 'sell something anyway', .7))
     write('do-connect.svg', button(pen, 'plug it back in', -.8))
+    write('do-publish.svg', tab(pen, 'publish', ORANGE, WHITE, -1.2))
+    write('do-throw.svg', tab(pen, 'throw away', YELLOW, INK, 1, .15))
     write('do-search.svg', button(pen, 'find the bug'))
     write('do-switch.svg', button(pen, 'switch it off', .7))
 

@@ -14,19 +14,23 @@ def paper(width, color):
     )
 
 
-def stuck(loop, width, tilt, delay, body, start=None):
-    """Tilts a paper, sticks it on after `delay` and lets it sway at `start`."""
+def stuck(loop, width, tilt, delay, body, start=None, name=''):
+    """Tilts a paper, sticks it on after `delay` and lets it sway at `start`.
+
+    Papers on one drawing each need a `name`.
+    """
+    stick, sway = f'stick{name}', f'sway{name}'
     loop.css += (
-        '@keyframes stick{from{opacity:0;transform:translateY(-16px) rotate(7deg) scale(1.12)}}'
-        f'.stick{{transform-origin:{width / 2:g}px 26px;animation:stick .42s {delay:g}s cubic-bezier(.3,0,.2,1.5) both}}'
-        f'.sway{{transform-origin:{width / 2:g}px 6px}}'
+        f'@keyframes {stick}{{from{{opacity:0;transform:translateY(-16px) rotate(7deg) scale(1.12)}}}}'
+        f'.{stick}{{transform-origin:{width / 2:g}px 26px;animation:{stick} .42s {delay:g}s cubic-bezier(.3,0,.2,1.5) both}}'
+        f'.{sway}{{transform-origin:{width / 2:g}px 6px}}'
     )
     still, over = f'rotate({tilt}deg)', f'rotate({-tilt * .9:g}deg)'
     start = start or 2 + delay
-    loop.move('sway', 'transform', (start, still), (start + .2, over), (start + .45, f'rotate({tilt * 1.6:g}deg)'),
+    loop.move(sway, 'transform', (start, still), (start + .2, over), (start + .45, f'rotate({tilt * 1.6:g}deg)'),
               (start + .7, over), (start + .95, still))
-    loop.css += f'.sway{{transform:{still}}}'
-    return group(body, 'sway', 'stick')
+    loop.css += f'.{sway}{{transform:{still}}}'
+    return group(body, sway, stick)
 
 
 def tab(pen, text, color, ink, tilt, delay=0.0):
