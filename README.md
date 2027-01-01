@@ -104,7 +104,7 @@ Wait, that one is real.
 
 It's live! Next one:
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-2-dark.svg"><img src="assets/desk-2-light.svg" width="560" alt="The Flutter job gets a stamp that says REAL and flies to JOBY. Next on the pile: Work from home!!! Huge salary, no skills, pay a small fee first."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/desk-2-dark.svg"><img src="assets/desk-2-light.svg" loading="lazy" width="560" alt="The Flutter job gets a stamp that says REAL and flies to JOBY. Next on the pile: Work from home!!! Huge salary, no skills, pay a small fee first."></picture>
 
 <details name="job-2">
 <summary><picture><img src="assets/do-publish.svg" align="middle" alt="Publish"></picture></summary>
